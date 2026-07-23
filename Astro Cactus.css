@@ -1,0 +1,14 @@
+body{
+    background-color: rgb(48, 46, 46);
+    color:white;
+    font-family: "DM Mono", monospace;
+}
+.Posts{
+    color:green;
+    width: 30px;
+    height: 30px;
+}
+.container{
+    max-width: 800px;
+    margin: auto;
+}

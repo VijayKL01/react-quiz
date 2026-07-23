@@ -1,0 +1,10 @@
+body{
+    background-color:yellow;
+}
+.container{
+    display:flex;
+}
+.item{
+    flex:1;
+    border:2px solid green;
+}

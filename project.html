@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz UI</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        background:#eee;
+    }
+
+    .container{
+        background:white;
+        width:320px;
+        min-height:100vh;
+        padding:15px;
+    }
+
+    img{
+        width:170px;
+        display:block;
+        margin:20px auto;
+    }
+
+    .heading{
+        text-align:center;
+        font-family:cursive;
+        font-size:23px;
+        margin-bottom:20px;
+    }
+
+    .options{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .option{
+        position:relative;
+        height:90px;
+        border:none;
+        border-radius:6px;
+        color:white;
+        font-family:cursive;
+        font-size:16px;
+        cursor:pointer;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .option span{
+        position:absolute;
+        top:10px;
+        left:10px;
+        font-size:18px;
+    }
+
+    .blue{
+        background:#1565d8;
+    }
+
+    .yellow{
+        background:#d4a000;
+    }
+
+    .green{
+        background:#1b9b00;
+    }
+
+    .red{
+        background:#ef1744;
+    }
+    .timer{
+        width:120px;
+        height:28px;
+        margin-right:20px;
+        margin-top:30px;
+        background:purple;
+        border-radius:10px;
+        color:white;
+        font-family:cursive;
+        text-align:right;
+        
+    }
+    .timer-container{
+        width:160px;
+        height:30px;
+        background:#ddd;
+        border-radius:20px;
+        overflow:hidden;
+        margin-top:30px;
+    }
+    .timer-bar{
+        width:100%;
+        height:100%;
+        background:purple;
+        border-radius:20px;
+        display:flex;
+        justify-content:flex-end;
+        align-items:center;
+        transition: width 0.5s;
+        padding-right:10px;
+        color:white;
+        font-size:22px;
+    }
+    .btn{
+        background:green;
+        color:white;
+        border-radius:10px;
+        padding:10px;
+        margin-top:20px;
+        cursor:pointer;
+        font-family:cursive;
+    }
+    
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <img
+        id="questionImage"
+        src="https://images.getrecipekit.com/20240905160147-shrimp-20pho-20img-205.jpg?width=700">
+
+    <h2 class="heading" id="questionText">
+        In which country is Pho a popular street food dish?
+    </h2>
+
+    <div class="options">
+
+        <button class="option blue">
+            <span>▲</span>
+            <p id="option0">Vietnam</p>
+        </button>
+
+        <button class="option yellow">
+            <span>◆</span>
+            <p id="option1">Laos</p>
+        </button>
+
+        <button class="option green">
+            <span>●</span>
+            <p id="option2">China</p>
+        </button>
+
+        <button class="option red">
+            <span>■</span>
+            <p id="option3">Thailand</p>
+        </button>
+
+    </div>
+
+    <div class="timer-container">
+        <div class = "timer-bar" id="timerBar">
+            <span id="timerText">15</span>
+        </div>
+    </div>
+    <div>
+        <button class="btn" id="reloadBtn">Reload Quiz</button>
+    </div>
+
+</div>
+<script>
+    const questions = [
+     {
+        image: "https://images.getrecipekit.com/20240905160147-shrimp-20pho-20img-205.jpg?width=700",
+        question: "In which country is Pho a popular street food dish?",
+        options: ["Vietnam", "Laos", "China", "Thailand"],
+        answer: "Vietnam"
+    },
+    {
+        image: "https://upload.wikimedia.org/wikipedia/commons/0/05/Pizza.jpg",
+        question: "Pizza originated in which country?",
+        options: ["France", "Italy", "Spain", "Germany"],
+        answer: "Italy"
+    },
+    {
+        image: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Burger_King_Whopper.jpg",
+        question: "Which country is famous for hamburgers?",
+        options: ["USA", "Japan", "India", "Brazil"],
+        answer: "USA"
+    }
+
+    ];
+    let currentQuestion = 0;
+    const image = document.getElementById("questionImage");
+    const question = document.getElementById("questionText");
+    const option0 = document.getElementById("option0");
+    const option1 = document.getElementById("option1");
+    const option2 = document.getElementById("option2");
+    const option3 = document.getElementById("option3");
+    let score= 0;
+    console.log("Script loaded");
+      let timeLeft = 15;
+    const timerBar = document.getElementById("timerBar");
+    const timerText = document.getElementById("timerText");
+    let timer;
+    function startTimer(){
+        timeLeft = 15;
+        timerText.textContent = timeLeft;
+        timerBar.style.width = "100%";
+        clearInterval(timer);
+        timer = setInterval(function(){
+            timeLeft--;
+            timerText.textContent = timeLeft;
+            let percentage = (timeLeft/15)*100;
+            timerBar.style.width = percentage + "%";
+            if(timeLeft<=0){
+                clearInterval(timer);
+                currentQuestion++;
+                if(currentQuestion < questions.length){
+                    loadQuestion();
+                }
+                else{
+                    alert("Quiz finished!\nYour score: " + score + "/" + questions.length);
+                }
+            }
+        },1000);
+        
+        
+    }
+    function loadQuestion(){
+       console.log("Loading Question...");
+       image.src = questions[currentQuestion].image;
+       question.textContent = questions[currentQuestion].question;
+       option0.textContent = questions[currentQuestion].options[0];
+       option1.textContent = questions[currentQuestion].options[1];
+       option2.textContent = questions[currentQuestion].options[2];
+       option3.textContent = questions[currentQuestion].options[3];
+    startTimer();
+
+    }
+    loadQuestion();
+    function checkAnswer(selectedAnswer){
+        if(selectedAnswer === questions[currentQuestion].answer){
+            score++;
+            alert("Correct Answer");
+        }
+        else{
+            alert("Wrong Answer");
+        }
+        currentQuestion++;
+
+        if(currentQuestion < questions.length){
+            loadQuestion();
+        }
+        else{
+            alert("Quiz finished!\nYour score: " + score + "/" + questions.length);
+            clearInterval(timer);
+        }
+
+    }
+    option0.addEventListener("click",function(){
+        checkAnswer(option0.textContent);
+    });
+    option1.addEventListener("click",function(){
+        checkAnswer(option1.textContent);
+    });
+    option2.addEventListener("click",function(){
+        checkAnswer(option2.textContent);
+    });
+    option3.addEventListener("click",function(){
+        checkAnswer(option3.textContent);
+    });
+  
+    
+    
+    
+</script>
+</body>
+</html>
